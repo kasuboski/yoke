@@ -5,10 +5,26 @@ defmodule Yoke.MixProject do
     [
       app: :yoke,
       version: "0.1.0",
-      elixir: "~> 1.19",
+      elixir: ">= 1.18.0",
       start_permanent: Mix.env() == :prod,
-      deps: deps()
+      deps: deps(),
+      elixirc_paths: elixirc_paths(Mix.env()),
+      escript: escript(),
+      dialyzer: dialyzer()
     ]
+  end
+
+  defp escript do
+    [
+      main_module: Yoke.CLI,
+      name: :yoke,
+      include_priv_for: [:exqlite]
+    ]
+  end
+
+  defp elixirc_paths(env) do
+    base = ["lib/yoke.ex", "lib/yoke", "lib/harness"]
+    if env == :test, do: base ++ ["test/support"], else: base
   end
 
   # Run "mix help compile.app" to learn about applications.
@@ -23,8 +39,20 @@ defmodule Yoke.MixProject do
   defp deps do
     [
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
-      # {:dep_from_hexpm, "~> 0.3.0"},
-      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
+      {:dotenv, "~> 3.0"},
+      {:ex_ulid, "~> 0.1.0"},
+      {:exqlite, "~> 0.34"},
+      {:langchain, "~> 0.5.0"},
+      {:jason, "~> 1.4"},
+      {:mox, "~> 1.0", only: :test}
+    ]
+  end
+
+  defp dialyzer do
+    [
+      files: ["lib/yoke/**/*.ex", "lib/harness/**/*.ex"],
+      plt_additions: [:mix],
+      flags: [:unknown]
     ]
   end
 end

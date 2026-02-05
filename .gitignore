@@ -21,4 +21,9 @@ erl_crash.dump
 
 # Ignore package tarball (built via "mix hex.build").
 yoke-*.tar
+/yoke
+/.yoke
+.env
 
+# opensrc - source code for packages
+opensrc/

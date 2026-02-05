@@ -1,19 +1,19 @@
 defmodule Yoke.Application do
-  # See https://hexdocs.pm/elixir/Application.html
-  # for more information on OTP Applications
-  @moduledoc false
+  @moduledoc """
+  Yoke autonomous Elixir harness application.
+
+  Manages the Plan → Act → Verify loop using internal task tracker and OpenCode.
+  """
 
   use Application
 
   @impl true
   def start(_type, _args) do
     children = [
-      # Starts a worker by calling: Yoke.Worker.start_link(arg)
-      # {Yoke.Worker, arg}
+      Yoke.Tasks.Database,
+      Harness.Loop
     ]
 
-    # See https://hexdocs.pm/elixir/Supervisor.html
-    # for other strategies and supported options
     opts = [strategy: :one_for_one, name: Yoke.Supervisor]
     Supervisor.start_link(children, opts)
   end

@@ -1,3 +1,14 @@
 [tools]
 erlang = 'latest'
 elixir = 'latest'
+
+[tasks.prepare]
+description = "Prepare exqlite for escript build (compile NIF, copy to priv, apply patch)"
+env = { MIX_ENV = "prod" }
+run = "mix exqlite.prepare"
+
+[tasks.bin]
+description = "Build an escript for the project"
+env = { MIX_ENV = "prod" }
+depends = ["prepare"]
+run = "mix escript.build"
